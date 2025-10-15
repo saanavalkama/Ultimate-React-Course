@@ -1,0 +1,110 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: sans-serif;
+  position: relative;
+  color: #444;
+}
+
+.app{
+  display: grid;
+  justify-content: center;
+  gap: 0.2rem;
+  margin: 4rem;  
+  padding: 0px 2rem; 
+}
+
+.content{
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  gap: 1rem;
+  background-color: aliceblue;
+  padding: 1rem; 
+  width: 35rem;
+}
+
+.different-content{
+  background-color: aliceblue;
+  width: 35rem;
+  height: 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  
+}
+
+.tabs{
+  display: flex;
+  justify-content: center;
+}
+
+.tab{
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: blue;
+  background-color: rgb(200, 222, 240);
+  font-weight: 600;
+  border: none;
+  margin: 5px 5px; 
+}
+
+h3,p{
+  text-align: center;
+}
+
+.active-tab{
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: rgb(200, 222, 240);;
+  background-color: blue;
+  font-weight: 600;
+  border: none;
+  margin: 5px 5px;
+}
+
+.tab-actions{
+  display: grid;
+  grid-template-columns: auto 1fr;
+}
+
+.like-actions{
+  display: flex;
+  justify-content: flex-end;
+  margin: 0px 20px;
+}
+
+.like-actions button{
+  background-color: red;
+  border:none; 
+  margin: 0px 5px;
+  padding: 2px;
+  color: white; 
+  font-weight: 600;
+}
+
+.hide-button{
+  background-color: transparent;
+  border: none; 
+  border-bottom: 1px solid blue;
+  color: blue;
+  margin: 0px 20px;
+}
+
+.tab-undo button{
+  background-color: blue;
+  border: none;
+  padding: 0.4rem;
+  margin: 0px 5px; 
+  color: white;  
+  font-weight: 500;
+  border-radius: 5px;
+}
+
+
+
+
+

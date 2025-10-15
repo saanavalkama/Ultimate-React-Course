@@ -1,0 +1,275 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 62.5%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+
+  color: white;
+  background-color: rgb(25, 24, 24);
+  padding:1rem;
+}
+
+.container{
+  display: grid;
+  height: 98vh;
+  grid-template-rows: auto 1fr;
+  justify-content: center;
+}
+
+.app{
+  display: flex;
+  gap: 1rem; 
+  margin: 2rem 0px;
+}
+
+.box{
+  width: 35rem;
+  max-width: 35rem;
+  border-radius: 5px;
+  background-color:  rgb(32,32,32);
+  
+}
+
+ul{
+  list-style: none;
+}
+
+.nav-bar{
+  display: flex;
+  width: 100%;
+  background-color: rgb(93, 64, 210);
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 5px;
+  height: 7.2rem;
+}
+
+.logo{
+  color: white;
+  font-size: 1.5rem;
+}
+
+.num-results{
+  color: white;
+  text-align: right;
+}
+
+input{
+  padding: 0.7rem;
+  border-radius: 5px;
+  border: none;
+  background-color: rgb(73, 49, 132);
+  color: white;
+}
+
+.collapse-button{
+  width: 20px; 
+  background-color: rgb(197, 191, 191);
+  align-self: flex-end;
+  color: white;
+  border-radius: 50%;
+  margin: 4px;
+  border: none;
+  position:absolute;
+}
+
+.movie{
+  display: grid;
+  grid-template-columns: auto 1fr;
+  border-bottom: 1px solid gray;
+  padding: 1rem 2rem;
+  grid-gap: 1rem; 
+}
+
+.movie:hover{
+  background-color: grey;
+}
+
+img{
+  width: 5rem;
+}
+
+.movie > div{
+  display: flex;
+  flex-direction: column; 
+}
+
+.movie h3{
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.movie p{
+  font-size: 1.3rem;
+}
+
+.watched-movie-data{
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  background-color: rgb(53, 52, 52);
+  justify-content: center;
+  align-items: center;
+  border-radius: 5px;
+}
+
+.watched-movie-data > div{
+  display: grid;
+  grid-template-columns: auto auto auto auto;
+  grid-gap: 1rem;; 
+  padding: 0.8rem;
+}
+
+.watched-movie-data h2{
+  text-align: center;
+}
+
+.watched-movie-data > div > p{
+  font-size: 1.3rem;
+}
+
+.own-movie-data{
+  display: grid;
+  grid-template-columns: auto auto auto;
+  margin-top: 0.5rem;
+}
+
+.error{
+  text-align: center;
+}
+
+.left-arrow{
+  border-radius: 50%;
+  position: absolute;
+  width: 4rem;
+  height: 4rem; 
+}
+
+.movie-detail{
+  display: grid;
+  width: 35rem;
+  grid-template-columns: auto 1fr;
+  background-color: rgb(51, 50, 50);
+  padding: 1rem;
+  border-radius: 5px;
+}
+
+.movie-detail img{
+  width: 13rem;
+}
+
+.movie-detail > div{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.movie-detail h3{
+  font-size: 2.5rem;
+  font-weight: 400;
+  margin: 1rem 0px;
+}
+
+.movie-detail p{
+  font-size: 1.5rem;
+  margin: 1rem 0px;
+}
+
+.rating-component{
+  background-color: rgb(51, 50, 50);
+  margin: 0.5rem;
+  border-radius: 5px;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.rating-component button{
+  margin-top: 1rem;
+  padding: 1rem;
+  width: 25rem;
+  border-radius: 25px;
+  background-color: rgb(93, 64, 210);
+  color: #fff;
+  font-weight: 600;
+  align-self: center;
+  border:none
+}
+
+.rating-component button:hover{
+  background-color: rgb(82, 48, 217);
+}
+
+.watched-movie{
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  padding: 1rem 2rem;
+  border-bottom: 1px solid gray;
+  width: 100%; 
+  grid-gap:1rem;
+}
+
+.watched-movie button{
+  display: inline-block;
+  width:2rem;
+  height: 2rem;
+  align-self: center;
+  border-radius: 50%;
+  border:none;
+  color: white;
+  background-color: red;
+}
+
+.watched-movie button:hover{
+  border: 1px solid white;
+  opacity: 0.9;
+}
+
+.watched-movie h3{
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.watched-movie p{
+  font-size: 1.3rem;
+}
+
+.more-details{
+  padding: 1rem 2rem;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  grid-gap: 1rem;
+}
+
+.more-details p{
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+
+.more-details .plot{
+  font-style: italic;
+}
+
+.loader{
+  margin: 5rem;
+}
+
+.movie-details{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}

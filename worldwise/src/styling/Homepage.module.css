@@ -1,0 +1,35 @@
+.homepage{
+    background-image: linear-gradient(rgba(36,42,46,0.8),rgba(36,42,46,0.8)),url('../assets/bg.jpg');
+    background-size:cover;
+    background-position: center;
+    margin: 2.5rem; 
+    height: calc(100vh - 5rem);
+    font-family:Arial, Helvetica, sans-serif;
+    padding: 2.5rem 5rem;
+}
+
+.homepage section{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 85%;
+    gap: 2.5rem;
+    margin: 2.5rem; 
+}
+
+
+
+.homepage h1{
+    font-size: 3rem;
+    color: white; 
+    text-align: center;
+}
+
+.homepage h2{
+    color: rgb(153, 148, 148);
+    text-align: center;
+    margin: 1rem; 
+    font-size: 1.7rem;
+}
+
