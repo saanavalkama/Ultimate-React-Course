@@ -1,30 +1,27 @@
-export default function Question({question,dispatch,answer,numQuestions,index}){
-   console.log(question)
+import { useQuiz } from "../context/QuizContext"
+
+export default function Question(){
+
+    const {questions, answer, index} = useQuiz()
+    const question = questions[index]
+
+   
     return(
     <div>
         <h4>{question.question}</h4>
-        <Options 
-          options={question.options} 
-          dispatch={dispatch}
-          answer={answer}
-          question={question}
-          />
-        {answer !== null && 
-        <NextButton
-          dispatch={dispatch}
-          numQuestions={numQuestions}
-          index={index}
-
-        />}
+        <Options />
+        {answer !== null && <NextButton />}
     </div>
    ) 
 }
 
-function Options({options,dispatch, answer, question}){
 
-  function submitAnswer(index){
-    dispatch({type:'newAnswer', payload:index})
-  }
+
+function Options(){
+
+  const {submitAnswer, answer,questions, index} = useQuiz()
+  const question = questions[index]
+  const {options, correctOption } = question
 
   const hasAnswered = answer !== null 
 
@@ -36,7 +33,7 @@ function Options({options,dispatch, answer, question}){
             className={
                 `btn btn-option 
                 ${indx === answer ? 'answer' : ""}
-                ${!hasAnswered ? "" : indx === question.correctOption ? "correct" : "wrong"}
+                ${!hasAnswered ? "" : indx === correctOption ? "correct" : "wrong"}
                 ` 
             }
             onClick={()=>submitAnswer(indx)}
@@ -48,14 +45,17 @@ function Options({options,dispatch, answer, question}){
     )
 }
 
-function NextButton({dispatch,index, numQuestions}){
+function NextButton(){
+
+  const {questions, index, nextQuestion, finishQuiz,} = useQuiz()
+  const numQuestions = questions.length
   
 
   
   if(index < numQuestions -1 ) return (
   <button 
     className="btn btn-ui"
-    onClick={()=>dispatch({type:'nextQuestion'})}
+    onClick={nextQuestion}
     >
     Next
     </button>)
@@ -63,7 +63,7 @@ function NextButton({dispatch,index, numQuestions}){
   if(index === numQuestions - 1) return(
     <button
       className="btn btn-ui"
-      onClick={()=>dispatch({type:'finish'})}
+      onClick={finishQuiz}
     >
     Finish quiz
     </button>

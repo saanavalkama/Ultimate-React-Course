@@ -1,5 +1,5 @@
 .homepage{
-    background-image: linear-gradient(rgba(36,42,46,0.8),rgba(36,42,46,0.8)),url('../assets/bg.jpg');
+    background-image: linear-gradient(rgba(33, 16, 4, 0.8),rgba(36,42,46,0.8)),url('../assets/bg.jpg');
     background-size:cover;
     background-position: center;
     margin: 2.5rem; 

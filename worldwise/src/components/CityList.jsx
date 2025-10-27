@@ -3,7 +3,11 @@ import Message from "./Message"
 import Spinner from "./Spinner"
 import styles from '../styling/CityList.module.css'
 
-export default function CityList({cities, isLoading, error}){
+import { useCities } from "../contexts/CitiesCotentext"
+
+export default function CityList(){
+
+  const {cities, isLoading, error} = useCities()
 
   if(isLoading) return <Spinner />
 

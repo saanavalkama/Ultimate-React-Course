@@ -1,8 +1,9 @@
-function StartScreen({numQuestions, dispatch}) {
+import { useQuiz } from "../context/QuizContext";
 
-  const start = function(){
-    dispatch({type:"start"})
-  }
+function StartScreen() {
+
+  const {startQuiz, questions} = useQuiz()
+  const numQuestions = questions.length
 
   return (
     <div className="start">
@@ -10,7 +11,7 @@ function StartScreen({numQuestions, dispatch}) {
       <h3>{numQuestions} questions to test your React mastery</h3>
       <button
         className="btn btn-ui"
-        onClick={start}
+        onClick={startQuiz}
       >
         Let's start
       </button>

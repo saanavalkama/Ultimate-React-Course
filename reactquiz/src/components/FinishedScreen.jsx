@@ -1,4 +1,11 @@
-export default function FinishedScreen({points, maxPoints, highscore, dispatch}){
+import { useQuiz } from "../context/QuizContext"
+
+export default function FinishedScreen(){
+
+  const {questions, points, highscore} = useQuiz()
+
+  const pointsArray = questions.map(question => question.points)
+  const maxPoints = pointsArray.reduce((a,b)=>a+b,0)
   
   const percentage = (points / maxPoints) *100
 
@@ -25,19 +32,20 @@ export default function FinishedScreen({points, maxPoints, highscore, dispatch})
       (<strong>{Math.ceil(percentage)}</strong>%)
     </p>
     <p className="highscore">Highscore: {highscore}</p>
-    <RestartButton
-      dispatch={dispatch}
-    />
+    <RestartButton />
     </div>
 
   )
 }
 
-function RestartButton({dispatch}){
+function RestartButton(){
+
+  const {restartQuiz} = useQuiz()
+
     return(
         <button 
           className="btn btn-ui"
-          onClick={()=>dispatch({type:'restart'})}  
+          onClick={restartQuiz}  
         >
             Restart Quiz
         </button>

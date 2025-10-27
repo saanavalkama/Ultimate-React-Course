@@ -1,118 +1,39 @@
 //hooks
-import { useEffect, useReducer } from 'react'
 //components
 import StartScreen from './components/StartScreen'
 import Question from './components/Question'
 import Progress from './components/Progress'
 import FinishedScreen from './components/FinishedScreen'
 import Timer from './components/Timer'
+import { QuizProvider, useQuiz } from './context/QuizContext'
 
 
 export default function App(){
 
-  function reducer(state,action){
-    switch(action.type){
-      case 'dataReceived':
-        return {...state, questions:action.payload, status:'ready'}
-      case 'dataFailed':
-        return {...state, status:'error'}
-      case 'start':
-        return {...state, status:'active'}
-      case 'newAnswer':{
-        const question = state.questions.at(state.index)
-        return {
-          ...state, 
-          answer: action.payload,
-          points: action.payload === question.correctOption ? state.points + question.points : state.points
-        }
-      }
-        case 'nextQuestion':
-          return {...state, index: state.index + 1, answer: null}
-        case 'finish':
-          return {
-            ...state,
-            status:'finished',
-            highscore: state.highscore < state.points ? state.points : state.highscore
-          }
-        case 'restart':
-          return {...state, points: 0, answer: null, status: 'ready', index: 0, secondsRemaining:300}
-        case 'tick':
-          return { ...state, secondsRemaining : state.secondsRemaining - 1, status: state.secondsRemaining === 0 ? 'finished' : state.status}
-      default:
-        throw new Error('Unknown action')
-    }
-  }
+  const {status, questions} = useQuiz()
 
-  const initialState = {
-    questions: [],
-    //loading, error, ready, active, finished
-    status:'loading',
-    index : 0, 
-    answer: null,
-    points: 0,
-    highscore: 0,
-    secondsRemaining: 300
-  }
-  const [state, dispatch] = useReducer(reducer,initialState)
-  const {questions, status, index, answer,points, highscore, secondsRemaining} = state
+  console.log(questions)
+  
 
-  const pointsArray = questions.map(question => question.points)
-  const maxPoints = pointsArray.reduce((a,b)=>a+b,0)
-  console.log(maxPoints)
 
-  console.log(answer)
-  console.log(state)
-
-  useEffect(()=>{
-    fetch("http://localhost:8000/questions")
-      .then((res => res.json()))
-      .then(data => dispatch({type:'dataReceived',payload:data}))
-      .catch((err) => {
-        console.log(err)
-        dispatch({type:'dataFailed'})
-      })
-  },[])
+  
 
   return(
     <div className='app'>
       <Header />
-      <Main questions={questions} status={status}>
+      <Main>
         {status === 'loading' && <Loader />}
         {status === 'error' && <Error />}
-        {status === 'ready' && 
-          <StartScreen 
-            numQuestions={questions.length} 
-            dispatch={dispatch}/>}
+        {status === 'ready' && <StartScreen />}
         {status === 'active' && 
-        <>
-          <Progress 
-            index={index}
-            points={points}
-            numQuestion={questions.length}
-            maxPoints={maxPoints}
-            answer={answer}
-          />
-          <Question 
-            question={questions[index]} 
-            dispatch={dispatch} 
-            answer={answer} 
-            index={index}
-            numQuestions={questions.length}
-          />
-          <Timer 
-            dispatch={dispatch} 
-            secondsRemaining={secondsRemaining}/>
+          <>
+            <Progress />
+            <Question />
+            <Timer />
           </>}
-          {status === 'finished' && 
-          <FinishedScreen
-            points={points}
-            maxPoints={maxPoints}
-            highscore={highscore}
-            dispatch={dispatch}
-          />}
+        {status === "finished" && <FinishedScreen />}
       </Main>
-    </div>
-    
+    </div>  
   )  
 }
 
@@ -125,6 +46,9 @@ function Header(){
 }
 
 function Main({children}){
+
+
+
   return(
     <main className='main'>
       {children}
@@ -148,5 +72,6 @@ function Error() {
     </p>
   );
 }
+
 
 
